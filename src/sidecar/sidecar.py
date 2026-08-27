@@ -108,6 +108,113 @@ class DeterministicRewriter:
 
 
 # ---------------------------------------------------------------------------
+# 缓存 / 熔断 / 指标（P7）
+# ---------------------------------------------------------------------------
+class TtlCache:
+    """按请求 JSON 的稳定哈希做短期缓存（同一原文+上下文命中即复用）。"""
+
+    def __init__(self, ttl_seconds: float = 60.0, max_entries: int = 512) -> None:
+        self.ttl = ttl_seconds
+        self.max = max_entries
+        self._data: Dict[str, tuple[float, Any]] = {}
+
+    @staticmethod
+    def key_for(request: Dict[str, Any]) -> str:
+        # 只对"可改写输入"做键：scene+language+speaker+context+options（不含易变字段）
+        stable = {
+            "scene": request.get("scene"),
+            "language": request.get("language"),
+            "speaker": request.get("speaker"),
+            "context": request.get("context", {}),
+            "options": request.get("options", []),
+        }
+        return hash(json.dumps(stable, ensure_ascii=False, sort_keys=True))
+
+    def get(self, request: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+        k = self.key_for(request)
+        item = self._data.get(k)
+        if not item:
+            return None
+        ts, value = item
+        if time.time() - ts > self.ttl:
+            self._data.pop(k, None)
+            return None
+        return value
+
+    def put(self, request: Dict[str, Any], value: Dict[str, Any]) -> None:
+        k = self.key_for(request)
+        if len(self._data) >= self.max:
+            # 简单淘汰最旧
+            for old_k in list(self._data)[: max(0, len(self._data) - self.max + 1)]:
+                self._data.pop(old_k, None)
+        self._data[k] = (time.time(), value)
+
+
+class CircuitBreaker:
+    """连续失败后熔断一段时间，期间直接 fail-open（不触发网络）。"""
+
+    def __init__(self, failure_threshold: int = 3, cooldown_seconds: float = 30.0) -> None:
+        self.threshold = failure_threshold
+        self.cooldown = cooldown_seconds
+        self.failures = 0
+        self.open_until = 0.0
+
+    def record_success(self) -> None:
+        self.failures = 0
+        self.open_until = 0.0
+
+    def record_failure(self) -> None:
+        self.failures += 1
+        if self.failures >= self.threshold:
+            self.open_until = time.time() + self.cooldown
+
+    @property
+    def open(self) -> bool:
+        return time.time() < self.open_until
+
+    @property
+    def remaining(self) -> float:
+        return max(0.0, self.open_until - time.time())
+
+
+class Metrics:
+    """近期请求延迟分位数与计数（P50/P95），可被 /v1/metrics 读取。"""
+
+    def __init__(self, window: int = 100) -> None:
+        self.window = window
+        self._lat: List[float] = []
+        self.total = 0
+        self.fail_open = 0
+        self.cache_hits = 0
+
+    def record(self, latency_ms: float, ok: bool, cache_hit: bool = False) -> None:
+        self.total += 1
+        self._lat.append(latency_ms)
+        if len(self._lat) > self.window:
+            self._lat = self._lat[-self.window:]
+        if not ok:
+            self.fail_open += 1
+        if cache_hit:
+            self.cache_hits += 1
+
+    def summary(self) -> Dict[str, Any]:
+        if not self._lat:
+            return {"total": self.total, "p50_ms": None, "p95_ms": None, "fail_open": self.fail_open, "cache_hits": self.cache_hits}
+        s = sorted(self._lat)
+        def pct(p: float) -> float:
+            i = min(len(s) - 1, int(len(s) * p))
+            return round(s[i], 1)
+        return {
+            "total": self.total,
+            "p50_ms": pct(0.5),
+            "p95_ms": pct(0.95),
+            "max_ms": round(s[-1], 1),
+            "fail_open": self.fail_open,
+            "cache_hits": self.cache_hits,
+        }
+
+
+# ---------------------------------------------------------------------------
 # LLM 网关（P5+）：OpenAI-compatible。配置全部走环境变量，失败即抛异常。
 # ---------------------------------------------------------------------------
 class LlmGateway:
@@ -116,6 +223,7 @@ class LlmGateway:
         self.api_key = os.environ.get("FMDL_API_KEY", "")
         self.model = os.environ.get("FMDL_MODEL", "")
         self.timeout = float(os.environ.get("FMDL_TIMEOUT", "8"))
+        self.proxy = os.environ.get("FMDL_HTTPS_PROXY", "")  # 例：http://127.0.0.1:7897（国内中转/被墙端点）
 
     @property
     def available(self) -> bool:
@@ -141,17 +249,24 @@ class LlmGateway:
             "temperature": 0.7,
             "max_tokens": 300,
         }
+        opener = urllib.request.build_opener()
+        if self.proxy:
+            proxy_h = urllib.request.ProxyHandler({"http": self.proxy, "https": self.proxy})
+            opener = urllib.request.build_opener(proxy_h)
         req = urllib.request.Request(
             self.endpoint,
-            data=json.dumps(payload).encode("utf-8"),
+            data=json.dumps(payload, ensure_ascii=False).encode("utf-8"),
             headers={
                 "Content-Type": "application/json",
                 "Authorization": f"Bearer {self.api_key}",
             },
             method="POST",
         )
-        with urllib.request.urlopen(req, timeout=self.timeout) as resp:
-            data = json.loads(resp.read().decode("utf-8"))
+        with opener.open(req, timeout=self.timeout) as resp:
+            body = resp.read()
+        if isinstance(body, bytes):
+            body = body.decode("utf-8")
+        data = json.loads(body)
         return data["choices"][0]["message"]["content"]
 
 
@@ -178,10 +293,20 @@ class SidecarHandler(BaseHTTPRequestHandler):
     rewriter = DeterministicRewriter()
     gateway = LlmGateway()
     mode = "deterministic"  # deterministic | llm | auto
+    cache = TtlCache()
+    breaker = CircuitBreaker()
+    metrics = Metrics()
 
     def log_message(self, fmt: str, *args: Any) -> None:
         # 脱敏：不打印 Authorization 等敏感字段
         pass
+
+    def do_GET(self) -> None:
+        if self.path == "/v1/metrics":
+            self._send(200, {"metrics": self.metrics.summary(), "breaker_open": self.breaker.open,
+                             "breaker_remaining_s": round(self.breaker.remaining, 1)})
+        else:
+            self._send(404, {"error": "not found"})
 
     def do_POST(self) -> None:
         if self.path != "/v1/scene":
@@ -197,13 +322,25 @@ class SidecarHandler(BaseHTTPRequestHandler):
         started = time.time()
         response = self._handle(body)
         response["latency_ms"] = int((time.time() - started) * 1000)
+        self.metrics.record(response.get("latency_ms", 0), ok=not response.get("error"),
+                            cache_hit=bool(response.get("_cache_hit")))
+        response.pop("_cache_hit", None)
         self._send(200, response)
 
     def _handle(self, request: Dict[str, Any]) -> Dict[str, Any]:
-        use_llm = self.mode == "llm" or (self.mode == "auto" and self.gateway.available)
+        # 1) 缓存命中 → 直接返回（标记 cache_hit）
+        cached = self.cache.get(request)
+        if cached is not None:
+            cached["_cache_hit"] = True
+            return cached
+
+        # 2) 熔断打开 → 不触发网络，直接确定性兜底（fail-open）
+        use_llm = (self.mode == "llm" or (self.mode == "auto" and self.gateway.available)) and not self.breaker.open
+
         rewrites: List[Dict[str, Any]] = []
         error: Optional[str] = None
         confidence = 0.0
+        llm_ok = False
 
         if use_llm:
             try:
@@ -220,8 +357,13 @@ class SidecarHandler(BaseHTTPRequestHandler):
                         for p in parsed
                     ]
                     confidence = 0.9
+                    llm_ok = True
+                    self.breaker.record_success()
             except Exception as e:  # 超时/429/5xx/解析失败 → fail-open
                 error = f"llm_failed: {type(e).__name__}: {e}"
+                self.breaker.record_failure()
+                if self.breaker.open:
+                    error += f" (breaker open for {self.breaker.remaining:.0f}s)"
 
         if not rewrites:
             # 确定性兜底（P4）或 LLM 失败回退
@@ -238,7 +380,12 @@ class SidecarHandler(BaseHTTPRequestHandler):
         actions_err = SemanticGuard.validate_actions(request, [])
         if actions_err:
             return {"rewrites": [], "actions": [], "confidence": 0, "error": actions_err}
-        return {"rewrites": rewrites, "actions": [], "confidence": confidence, "error": error}
+
+        response = {"rewrites": rewrites, "actions": [], "confidence": confidence, "error": error}
+        # 只缓存成功响应（避免缓存错误状态）
+        if llm_ok:
+            self.cache.put(request, dict(response))
+        return response
 
     def _send(self, code: int, obj: Dict[str, Any]) -> None:
         data = json.dumps(obj, ensure_ascii=False).encode("utf-8")

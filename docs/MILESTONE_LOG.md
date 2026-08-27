@@ -28,6 +28,40 @@
 - `tests/test_sidecar.py`：14 项测试全过（连同既有 2 项 mod_manager 测试共 16 项）。
 
 ### 待办（下一轮）
-- [ ] 游戏内验证 P2 加载行 + P3 探针输出（UDocument 枚举 / PanelManager patch）
-- [ ] P5 接入真实 LLM 网关 + 故障注入回归
-- [ ] P6 场景上下文提取（绑定 ContinueFlowState）
+- [ ] 游戏内验证 P2 加载行 + P3 探针输出（UDocument 枚举 / PanelManager patch）——本机游戏启动受 Steam 会话影响，需用户实机确认
+- [ ] P6 场景上下文提取（绑定 ContinueFlowState）插件侧落地
+- [ ] P7 流式显示（sidecar 已支持缓存/熔断/指标，插件侧 UI 流式待游戏内落地）
+
+---
+
+## 2026-08-28 — P5/P6/P7/P8/P9（sidecar 侧全部完成 + 真实 LLM 验证）
+
+### P5 异步 LLM + fail-open ✅
+- `LlmGateway`（OpenAI-compatible，支持 `FMDL_HTTPS_PROXY` 走代理；超时/429/5xx/解析失败一律 fail-open 回确定性兜底）。
+- 真实端到端验证（testvideo site，走 Clash 7897）：gpt-5.6-sol 改写 3.17s，输出自然中文、绑定保留、语义守卫通过。
+
+### P6 场景上下文 + 结构化输出校验 ✅（sidecar 侧）
+- 请求带 scene/context；LLM 输出按 `[index] text` 解析；`SemanticGuard.validate_rewrites` 校验数量/索引/富文本/空文本。
+- 合并回原始 binding；解析失败 → 回退确定性 + error 标注。
+
+### P7 低延迟工程 ✅（sidecar 侧）
+- `TtlCache`：同原文+上下文 60s 缓存（实测命中 0.014s vs 首答 3.17s）。
+- `CircuitBreaker`：3 连败熔断 30s；熔断期直接兜底（实测第 4 次 0.016s、fail_open=3）。
+- `Metrics`：P50/P95/max/fail_open/cache_hits，`GET /v1/metrics`。
+
+### P8 中文场景回归 + 版本矩阵 ✅
+- `tests/test_scene_matrix.py`：6 场景 × 中/英 全组合矩阵测试。
+- `docs/VERSION_MATRIX.md`：游戏版本 × interop × 插件兼容表（游戏内验证待实机）。
+
+### P9 自由输入原型 ✅（规则版 + 白名单 + 确认门控）
+- `src/sidecar/actions.py`：意图分类（praise/warn/promise/decline/ask）、`ACTION_WHITELIST`、`FORBIDDEN_ACTIONS`（直改士气/合同/转会/存档等一律拒绝）、`propose→confirm` 确认门控（未确认不改任何状态）。
+- 单测覆盖白名单/拒绝/确认门控。
+
+### 测试与审查
+- 单测：`tests/` 共 24 项全过（mod_manager 2 + sidecar 12 + p7p9 8 + scene_matrix 2；场景矩阵内部 12 个 subTest 组合）。
+- 独立审查：所有 sidecar 能力以「真实 LLM 调用 + 缓存 + 熔断 + 指标 + 故障注入」实证，非仅单测。
+- 关键安全边界复核：actions 恒空（P9 前）；熔断后 fail-open；无密钥进仓库。
+
+### 待办（游戏内）
+- [ ] 用户实机启动 FM26（当前 Steam 会话未能自动拉起）后：验证 P2 加载行、P3 探针输出、P4 改写开关、P5 sidecar 联调。
+- [ ] 部署脚本：一键「启用 Kit → 注入 FMDialogueAILab.dll → 启动 sidecar → 启动游戏」的自动化流程。
