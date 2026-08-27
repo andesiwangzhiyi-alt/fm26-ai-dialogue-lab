@@ -31,9 +31,13 @@
 
 ## P3：只读 UI 探针（第一自研里程碑）
 
-- [ ] 枚举 `UIDocument.rootVisualElement`，按容器类型（`CascadingMenuPopup`/`FloatingElement`/`ListPopup` 等）分类
-- [ ] 记录进入/退出谈话、队会、发布会、训话、采访页面的事件
-- [ ] 验证 `SIText.SetFinalText` 的完整类型名/签名/参数
+- [ ] 优先订阅生命周期事件识别场景（而非每帧遍历）：
+  - `FM.UI.PanelManager.OnPanelLoadedInternal` / `PanelClosed`
+  - `FM.UI.ContinueManagerModule.SetContinueState(ContinueFlowState)`（枚举含 PressConference/TeamTalk/FullTimeTeamTalk/TunnelInterview）
+  - `FM.UI.FMDialogHandler.HandleTriggerDialogEvent` / `SI.Bindable.DialogManager.CloseCurrentDialogEvent`
+- [ ] 用零依赖探针验证链路：Harmony postfix 打 `UnityEngine.UIElements.TextElement.set_text`（`ChangeEvent<string>`）
+- [ ] 反射式扫描 proxy 程序集验证 `SIText.SetFinalText` 与 `FMNavigationManager.CurrentFocus`（存在与否给出确定结论）
+- [ ] 记录进入/退出谈话、队会、发布会、训话、采访页面的事件；取数走 UI 树 + binding store（`BindingRoot_TeamTalkPanel`/`ActionTitle`）双路径
 - [ ] 退出页面后不访问已销毁对象（空引用保护 + 日志）
 - **出口判据**：进入各对话页面能打印页面类型与文本元素树；**不修改任何 UI**。
 
