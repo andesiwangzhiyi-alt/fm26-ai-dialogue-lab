@@ -1,0 +1,37 @@
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+*.cfg
+
+# Third-party/proprietary binaries and archives
+*.dll
+*.zip
+*.7z
+*.rar
+*.nupkg
+payload/
+packages/
+BepInEx/
+dotnet/
+
+# Runtime/generated files
+interop/
+cache/
+LogOutput.log
+*.log
+api-*-results.json
+screenshots/
+decompiled*/
+game-backups/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# IDE/OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
