@@ -45,9 +45,17 @@ python tools/benchmark_openai.py
 python -m unittest discover -s tests -v
 ```
 
+## 文档
+
+- [docs/research-summary-2026-08-27.md](docs/research-summary-2026-08-27.md) — 源码可得性、同类项目、FM26 接口与合规边界调研
+- [docs/interfaces.md](docs/interfaces.md) — clean-room 接口事实与待验证项
+- [docs/roadmap.md](docs/roadmap.md) — 稳步推进路线图（L0→P9）
+- [docs/sources-ledger.json](docs/sources-ledger.json) — 调研证据清单
+- [docs/manual-enable-disable.md](docs/manual-enable-disable.md) — 本机 Kit 手动启停
+
 ## 路线图
 
-见 [docs/roadmap.md](docs/roadmap.md)。
+见 [docs/roadmap.md](docs/roadmap.md)。当前进展：L0 已完成；下一步是 P1 本机 BepInEx 构建环境。
 
 ## 许可
 

@@ -1,0 +1,214 @@
+{
+  "repos_aidialogue": {
+    "total_count": 0,
+    "items": []
+  },
+  "repos_fm26_ai_dialogue": {
+    "total_count": 1,
+    "items": [
+      {
+        "name": "andesiwangzhiyi-alt/fm26-ai-dialogue-lab",
+        "html_url": "https://github.com/andesiwangzhiyi-alt/fm26-ai-dialogue-lab",
+        "repository": null,
+        "path": null
+      }
+    ]
+  },
+  "users_manic": {
+    "total_count": 0,
+    "items": []
+  },
+  "code_aidialogue": {
+    "total_count": 336,
+    "items": [
+      {
+        "name": "AIDialogue.cs",
+        "html_url": "https://github.com/pettett/Armere/blob/d4367da5fb507d50cd2d8a9660ac41e18f3cd7cd/Assets/Mechanics/NPCs/AIDialogue.cs",
+        "repository": "pettett/Armere",
+        "path": "Assets/Mechanics/NPCs/AIDialogue.cs"
+      },
+      {
+        "name": "AIDialogue.cs",
+        "html_url": "https://github.com/NotALime/SprungleQuest/blob/6b0abe153ee730a4752f5d2afb061d99d8042468/Assets/AIDialogue.cs",
+        "repository": "NotALime/SprungleQuest",
+        "path": "Assets/AIDialogue.cs"
+      },
+      {
+        "name": "AIDialogue.cs",
+        "html_url": "https://github.com/Chris-SandoTerry/GameDev-2/blob/7b018a3667005265d11b2f5baea0d6758f45231d/Assets/Scripts/Dialouge/AIDialogue.cs",
+        "repository": "Chris-SandoTerry/GameDev-2",
+        "path": "Assets/Scripts/Dialouge/AIDialogue.cs"
+      },
+      {
+        "name": "AIDialogue.cs",
+        "html_url": "https://github.com/Ry4nTR/ProjectARK/blob/665b1a35246983ee6c8ee80bdb90f9fa56530292/Assets/_Scripts/AI Dialogue/AIDialogue.cs",
+        "repository": "Ry4nTR/ProjectARK",
+        "path": "Assets/_Scripts/AI Dialogue/AIDialogue.cs"
+      },
+      {
+        "name": "AIDialogue.cs",
+        "html_url": "https://github.com/EYamanS/bazen-olmaz-magarajam23/blob/b171252f4156c38f2665e2c35d30c6f78c0769d8/Assets/Scripts/DialogueSystem/AIDialogue.cs",
+        "repository": "EYamanS/bazen-olmaz-magarajam23",
+        "path": "Assets/Scripts/DialogueSystem/AIDialogue.cs"
+      },
+      {
+        "name": "AIDialogue.cs",
+        "html_url": "https://github.com/Knase23/GGJ2021/blob/51dffa0dbdde8c814c569615ea0dfefb3c310d0e/Assets/Scripts/Gameplay/AI/AIDialogue.cs",
+        "repository": "Knase23/GGJ2021",
+        "path": "Assets/Scripts/Gameplay/AI/AIDialogue.cs"
+      },
+      {
+        "name": "AiDialogue.cs",
+        "html_url": "https://github.com/AlanMa21/LoveMeNot-Game/blob/06b0cfa562d2bf331e885e84cc7dbb72e53d5bef/Love Me Not (Prototype)/Assets/Old Scripts/Dialogue Script/AiDialogue.cs",
+        "repository": "AlanMa21/LoveMeNot-Game",
+        "path": "Love Me Not (Prototype)/Assets/Old Scripts/Dialogue Script/AiDialogue.cs"
+      },
+      {
+        "name": "ConversationAction.cs",
+        "html_url": "https://github.com/JamesMWestbrook/DSchool/blob/f369a6c7904dd19a8cd97b289a6f819e8a3ae465/Assets/Scripts/AI/SOs/ConversationAction.cs",
+        "repository": "JamesMWestbrook/DSchool",
+        "path": "Assets/Scripts/AI/SOs/ConversationAction.cs"
+      },
+      {
+        "name": "AiDialogueHistory.cs",
+        "html_url": "https://github.com/box/box-windows-sdk-v2/blob/6e9283b4718910c604d941c4991ec952776d99ce/Box.Sdk.Gen.Net/Schemas/AiDialogueHistory/AiDialogueHistory.cs",
+        "repository": "box/box-windows-sdk-v2",
+        "path": "Box.Sdk.Gen.Net/Schemas/AiDialogueHistory/AiDialogueHistory.cs"
+      },
+      {
+        "name": "AiDialoguePerception.cs",
+        "html_url": "https://github.com/TheGuardians/TagTool/blob/ce2dc6ac13072b160752af618ea1dc143e2727ac/TagTool/Ai/AiDialoguePerception.cs",
+        "repository": "TheGuardians/TagTool",
+        "path": "TagTool/Ai/AiDialoguePerception.cs"
+      },
+      {
+        "name": "AiDialogueHistory.cs",
+        "html_url": "https://github.com/box/box-windows-sdk-v2/blob/6e9283b4718910c604d941c4991ec952776d99ce/Box.Sdk.Gen.NetStandard/Schemas/AiDialogueHistory/AiDialogueHistory.cs",
+        "repository": "box/box-windows-sdk-v2",
+        "path": "Box.Sdk.Gen.NetStandard/Schemas/AiDialogueHistory/AiDialogueHistory.cs"
+      },
+      {
+        "name": "AiDialogueHistory.cs",
+        "html_url": "https://github.com/box/box-windows-sdk-v2/blob/6e9283b4718910c604d941c4991ec952776d99ce/Box.Sdk.Gen.NetFramework/Schemas/AiDialogueHistory/AiDialogueHistory.cs",
+        "repository": "box/box-windows-sdk-v2",
+        "path": "Box.Sdk.Gen.NetFramework/Schemas/AiDialogueHistory/AiDialogueHistory.cs"
+      },
+      {
+        "name": "AiDialogueGlobals.cs",
+        "html_url": "https://github.com/TheGuardians/TagTool/blob/ce2dc6ac13072b160752af618ea1dc143e2727ac/TagTool/Tags/Definitions/AiDialogueGlobals.cs",
+        "repository": "TheGuardians/TagTool",
+        "path": "TagTool/Tags/Definitions/AiDialogueGlobals.cs"
+      },
+      {
+        "name": "InteractiveAIDialogue.cs",
+        "html_url": "https://github.com/zirulin810/Block_of_Hope/blob/4904e66181b854bf4b5e203bef8cadbcd3c89669/Assets/Spark/Scripts/InteractiveAIDialogue.cs",
+        "repository": "zirulin810/Block_of_Hope",
+        "path": "Assets/Spark/Scripts/InteractiveAIDialogue.cs"
+      },
+      {
+        "name": "AIDialogueManager.cs",
+        "html_url": "https://github.com/Ry4nTR/ProjectARK/blob/665b1a35246983ee6c8ee80bdb90f9fa56530292/Assets/_Scripts/AI Dialogue/AIDialogueManager.cs",
+        "repository": "Ry4nTR/ProjectARK",
+        "path": "Assets/_Scripts/AI Dialogue/AIDialogueManager.cs"
+      },
+      {
+        "name": "InteractiveAIDialogue.cs",
+        "html_url": "https://github.com/XenoBoecker/Summoners-Apocalypse-V2/blob/65a4b050467771ef8eb9149c13f9e8878cee3044/Assets/Packages/Spark/Scripts/InteractiveAIDialogue.cs",
+        "repository": "XenoBoecker/Summoners-Apocalypse-V2",
+        "path": "Assets/Packages/Spark/Scripts/InteractiveAIDialogue.cs"
+      },
+      {
+        "name": "AiTextGen.cs",
+        "html_url": "https://github.com/box/box-windows-sdk-v2/blob/6e9283b4718910c604d941c4991ec952776d99ce/Box.Sdk.Gen.Net/Schemas/AiTextGen/AiTextGen.cs",
+        "repository": "box/box-windows-sdk-v2",
+        "path": "Box.Sdk.Gen.Net/Schemas/AiTextGen/AiTextGen.cs"
+      },
+      {
+        "name": "AiDialogueGlobals.cs",
+        "html_url": "https://github.com/TheGuardians/TagTool/blob/ce2dc6ac13072b160752af618ea1dc143e2727ac/TagTool/Tags/Definitions/Gen4/AiDialogueGlobals.cs",
+        "repository": "TheGuardians/TagTool",
+        "path": "TagTool/Tags/Definitions/Gen4/AiDialogueGlobals.cs"
+      },
+      {
+        "name": "AiTextGen.cs",
+        "html_url": "https://github.com/box/box-windows-sdk-v2/blob/6e9283b4718910c604d941c4991ec952776d99ce/Box.Sdk.Gen.NetStandard/Schemas/AiTextGen/AiTextGen.cs",
+        "repository": "box/box-windows-sdk-v2",
+        "path": "Box.Sdk.Gen.NetStandard/Schemas/AiTextGen/AiTextGen.cs"
+      },
+      {
+        "name": "AiDialogueGlobals.cs",
+        "html_url": "https://github.com/TheGuardians/TagTool/blob/ce2dc6ac13072b160752af618ea1dc143e2727ac/TagTool/Tags/Definitions/Gen2/AiDialogueGlobals.cs",
+        "repository": "TheGuardians/TagTool",
+        "path": "TagTool/Tags/Definitions/Gen2/AiDialogueGlobals.cs"
+      },
+      {
+        "name": "AiTextGen.cs",
+        "html_url": "https://github.com/box/box-windows-sdk-v2/blob/6e9283b4718910c604d941c4991ec952776d99ce/Box.Sdk.Gen.NetFramework/Schemas/AiTextGen/AiTextGen.cs",
+        "repository": "box/box-windows-sdk-v2",
+        "path": "Box.Sdk.Gen.NetFramework/Schemas/AiTextGen/AiTextGen.cs"
+      },
+      {
+        "name": "AiAsk.cs",
+        "html_url": "https://github.com/box/box-windows-sdk-v2/blob/6e9283b4718910c604d941c4991ec952776d99ce/Box.Sdk.Gen.Net/Schemas/AiAsk/AiAsk.cs",
+        "repository": "box/box-windows-sdk-v2",
+        "path": "Box.Sdk.Gen.Net/Schemas/AiAsk/AiAsk.cs"
+      },
+      {
+        "name": "NormalizeAIMod.cs",
+        "html_url": "https://github.com/Platonymous/Stardew-Valley-Mods/blob/94255f11414f349f83fc7cff260bde398a6c298a/NormalizeAI/NormalizeAIMod.cs",
+        "repository": "Platonymous/Stardew-Valley-Mods",
+        "path": "NormalizeAI/NormalizeAIMod.cs"
+      },
+      {
+        "name": "Program.cs",
+        "html_url": "https://github.com/forsbergsskola-se/gp24-102-csharp-basics-Dev-Luteus/blob/b4138fe5e54856319d300b56e7b79234ab7a2aae/Nim/Program.cs",
+        "repository": "forsbergsskola-se/gp24-102-csharp-basics-Dev-Luteus",
+        "path": "Nim/Program.cs"
+      },
+      {
+        "name": "AiAsk.cs",
+        "html_url": "https://github.com/box/box-windows-sdk-v2/blob/6e9283b4718910c604d941c4991ec952776d99ce/Box.Sdk.Gen.NetStandard/Schemas/AiAsk/AiAsk.cs",
+        "repository": "box/box-windows-sdk-v2",
+        "path": "Box.Sdk.Gen.NetStandard/Schemas/AiAsk/AiAsk.cs"
+      },
+      {
+        "name": "AiAsk.cs",
+        "html_url": "https://github.com/box/box-windows-sdk-v2/blob/6e9283b4718910c604d941c4991ec952776d99ce/Box.Sdk.Gen.NetFramework/Schemas/AiAsk/AiAsk.cs",
+        "repository": "box/box-windows-sdk-v2",
+        "path": "Box.Sdk.Gen.NetFramework/Schemas/AiAsk/AiAsk.cs"
+      },
+      {
+        "name": "Teach.cs",
+        "html_url": "https://github.com/z22756392z/SeniorProject/blob/599c2e63422b6b46d166efda77a2b4b4fdd82a8d/Assets/Scripts/SceneController/Teach.cs",
+        "repository": "z22756392z/SeniorProject",
+        "path": "Assets/Scripts/SceneController/Teach.cs"
+      },
+      {
+        "name": "NPC.cs",
+        "html_url": "https://github.com/Axidix/RPGdibAI/blob/f3117b56a6aafac817644f10ff3f20976b56c9b6/Assets/Scripts/NPCs/NPC.cs",
+        "repository": "Axidix/RPGdibAI",
+        "path": "Assets/Scripts/NPCs/NPC.cs"
+      },
+      {
+        "name": "AIDialogConfig.cs",
+        "html_url": "https://github.com/ArtemiyBordun/javaHatt/blob/d1068bff6f34956b4551ce91595cce8645e35147/Assets/Scripts/AIDialogConfig.cs",
+        "repository": "ArtemiyBordun/javaHatt",
+        "path": "Assets/Scripts/AIDialogConfig.cs"
+      },
+      {
+        "name": "NPCTemplate.cs",
+        "html_url": "https://github.com/pettett/Armere/blob/d4367da5fb507d50cd2d8a9660ac41e18f3cd7cd/Assets/Mechanics/NPCs/NPCS/NPCTemplate.cs",
+        "repository": "pettett/Armere",
+        "path": "Assets/Mechanics/NPCs/NPCS/NPCTemplate.cs"
+      }
+    ]
+  },
+  "code_archetype": {
+    "total_count": 0,
+    "items": []
+  },
+  "code_prompt_phrase": {
+    "total_count": 0,
+    "items": []
+  }
+}

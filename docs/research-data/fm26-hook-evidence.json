@@ -1,0 +1,2044 @@
+{
+  "GreenBeanGravy/FM26Access": {
+    "FootballManagerAccess/Plugin.cs": {
+      "url": "https://github.com/GreenBeanGravy/FM26Access/blob/HEAD/FootballManagerAccess/Plugin.cs",
+      "matches": [
+        {
+          "line": 82,
+          "text": "// Apply focus tracking patches (replaces old OnGeometryChanged approach)"
+        },
+        {
+          "line": 83,
+          "text": "patchCount += Patches.FocusTrackingPatches.TryApplyPatches(_harmony);"
+        },
+        {
+          "line": 124,
+          "text": "// Create focus polling behaviour (thin shell that calls navigation manager)"
+        },
+        {
+          "line": 125,
+          "text": "CreateFocusPoller();"
+        },
+        {
+          "line": 126,
+          "text": "Log.LogInfo(\"Focus poller started\");"
+        },
+        {
+          "line": 140,
+          "text": "private void CreateFocusPoller()"
+        },
+        {
+          "line": 143,
+          "text": "_pollerObject = new GameObject(\"FM26Access_FocusPoller\");"
+        },
+        {
+          "line": 146,
+          "text": "_pollerObject.AddComponent<FocusPollingBehaviour>();"
+        },
+        {
+          "line": 158,
+          "text": "Log.LogInfo(\"Focus poller destroyed\");"
+        },
+        {
+          "line": 161,
+          "text": "// Destroy focus highlight overlay"
+        },
+        {
+          "line": 162,
+          "text": "FocusHighlight.Destroy();"
+        },
+        {
+          "line": 189,
+          "text": "var ve = target.TryCast<UnityEngine.UIElements.VisualElement>();"
+        }
+      ],
+      "lines": 203
+    },
+    "FootballManagerAccess/Patches/FocusTrackingPatches.cs": {
+      "url": "https://github.com/GreenBeanGravy/FM26Access/blob/HEAD/FootballManagerAccess/Patches/FocusTrackingPatches.cs",
+      "matches": [
+        {
+          "line": 12,
+          "text": "/// Patches NavigatableVisualElement.OnFocusEvent to track all focus changes,"
+        },
+        {
+          "line": 13,
+          "text": "/// including those from mouse clicks and programmatic focus."
+        },
+        {
+          "line": 16,
+          "text": "public static class FocusTrackingPatches"
+        },
+        {
+          "line": 22,
+          "text": "// Patch OnFocusEvent"
+        },
+        {
+          "line": 25,
+          "text": "var targetMethod = AccessTools.Method(typeof(NavigatableVisualElement), \"OnFocusEvent\");"
+        },
+        {
+          "line": 28,
+          "text": "var postfix = new HarmonyMethod(typeof(FocusTrackingPatches).GetMethod("
+        },
+        {
+          "line": 29,
+          "text": "nameof(OnFocusEvent_Postfix),"
+        },
+        {
+          "line": 32,
+          "text": "Debug.Log(\"[FM26Access] Patched NavigatableVisualElement.OnFocusEvent\");"
+        },
+        {
+          "line": 37,
+          "text": "Debug.LogWarning(\"[FM26Access] NavigatableVisualElement.OnFocusEvent not found\");"
+        },
+        {
+          "line": 42,
+          "text": "Debug.LogWarning(\"[FM26Access] Could not patch OnFocusEvent: \" + ex.Message);"
+        },
+        {
+          "line": 49,
+          "text": "/// Fires every time a NavigatableVisualElement receives focus,"
+        },
+        {
+          "line": 50,
+          "text": "/// regardless of how focus got there (keyboard, mouse, programmatic)."
+        },
+        {
+          "line": 52,
+          "text": "public static void OnFocusEvent_Postfix(NavigatableVisualElement __instance)"
+        },
+        {
+          "line": 56,
+          "text": "AccessibilityNavigationManager.OnExternalFocusChange(__instance);"
+        },
+        {
+          "line": 60,
+          "text": "Debug.LogError(\"[FM26Access] Error in OnFocusEvent postfix: \" + ex.Message);"
+        }
+      ],
+      "lines": 64
+    },
+    "FootballManagerAccess/Patches/DialogHandlerPatch.cs": {
+      "url": "https://github.com/GreenBeanGravy/FM26Access/blob/HEAD/FootballManagerAccess/Patches/DialogHandlerPatch.cs",
+      "matches": [
+        {
+          "line": 133,
+          "text": "// collect dialog buttons + BODY text, and auto-focus. NotifyDialogOpened resets the"
+        },
+        {
+          "line": 279,
+          "text": "if (button is VisualElement visualElement)"
+        },
+        {
+          "line": 281,
+          "text": "return FootballManagerAccess.Utils.UITextExtractor.ExtractText(visualElement);"
+        }
+      ],
+      "lines": 294
+    },
+    "FootballManagerAccess/Navigation/UIContextDetector.cs": {
+      "url": "https://github.com/GreenBeanGravy/FM26Access/blob/HEAD/FootballManagerAccess/Navigation/UIContextDetector.cs",
+      "matches": [
+        {
+          "line": 58,
+          "text": "public static VisualElement GetActiveContainer()"
+        },
+        {
+          "line": 133,
+          "text": "var docs = UnityEngine.Object.FindObjectsOfType<UIDocument>();"
+        },
+        {
+          "line": 136,
+          "text": "if (doc == null || doc.rootVisualElement == null)"
+        },
+        {
+          "line": 139,
+          "text": "var menu = FindElementByTypeName(doc.rootVisualElement, \"CascadingMenuPopup\", 5);"
+        },
+        {
+          "line": 143,
+          "text": "var menu2 = FindElementByTypeName(doc.rootVisualElement, \"CascadingMenu\", 5);"
+        },
+        {
+          "line": 165,
+          "text": "var docs = UnityEngine.Object.FindObjectsOfType<UIDocument>();"
+        },
+        {
+          "line": 168,
+          "text": "if (doc == null || doc.rootVisualElement == null)"
+        },
+        {
+          "line": 172,
+          "text": "var popup = FindElementByClassName(doc.rootVisualElement, \"unity-base-popup-container\", 5);"
+        },
+        {
+          "line": 177,
+          "text": "var listPopup = FindElementByTypeName(doc.rootVisualElement, \"ListPopup\", 5);"
+        },
+        {
+          "line": 193,
+          "text": "var docs = UnityEngine.Object.FindObjectsOfType<UIDocument>();"
+        },
+        {
+          "line": 196,
+          "text": "if (doc == null || doc.rootVisualElement == null)"
+        },
+        {
+          "line": 199,
+          "text": "var floating = FindElementByTypeName(doc.rootVisualElement, \"FloatingElement\", 4);"
+        },
+        {
+          "line": 219,
+          "text": "private static VisualElement FindDialogContainer()"
+        },
+        {
+          "line": 223,
+          "text": "// F4 fix: FM26's PanelManager UIDocument has sibling layer elements at its root:"
+        },
+        {
+          "line": 236,
+          "text": "var docs = UnityEngine.Object.FindObjectsOfType<UIDocument>();"
+        },
+        {
+          "line": 241,
+          "text": "if (doc == null || doc.rootVisualElement == null)"
+        },
+        {
+          "line": 244,
+          "text": "var root = doc.rootVisualElement;"
+        },
+        {
+          "line": 251,
+          "text": "VisualElement layer = null;"
+        },
+        {
+          "line": 274,
+          "text": "if (doc == null || doc.rootVisualElement == null)"
+        },
+        {
+          "line": 277,
+          "text": "var dialog = FindElementByNameOrClass(doc.rootVisualElement, \"dialog\", 10);"
+        },
+        {
+          "line": 291,
+          "text": "/// — i.e. a real focus-trapping modal like the FM Menu, Preferences, or a confirmation, as opposed"
+        },
+        {
+          "line": 302,
+          "text": "var docs = UnityEngine.Object.FindObjectsOfType<UIDocument>();"
+        },
+        {
+          "line": 306,
+          "text": "if (doc == null || doc.rootVisualElement == null) continue;"
+        },
+        {
+          "line": 308,
+          "text": "var root = doc.rootVisualElement;"
+        },
+        {
+          "line": 311,
+          "text": "VisualElement layer = null;"
+        },
+        {
+          "line": 333,
+          "text": "public static VisualElement GetReportLayerContent()"
+        },
+        {
+          "line": 337,
+          "text": "var docs = UnityEngine.Object.FindObjectsOfType<UIDocument>();"
+        },
+        {
+          "line": 340,
+          "text": "if (doc == null || doc.rootVisualElement == null) continue;"
+        },
+        {
+          "line": 342,
+          "text": "var root = doc.rootVisualElement;"
+        },
+        {
+          "line": 345,
+          "text": "VisualElement layer = null;"
+        },
+        {
+          "line": 360,
+          "text": "private static bool HasPopulatedContent(VisualElement layer)"
+        },
+        {
+          "line": 367,
+          "text": "VisualElement child = null;"
+        },
+        {
+          "line": 377,
+          "text": "private static VisualElement FindMenuContainer()"
+        },
+        {
+          "line": 381,
+          "text": "var docs = UnityEngine.Object.FindObjectsOfType<UIDocument>();"
+        },
+        {
+          "line": 384,
+          "text": "if (doc == null || doc.rootVisualElement == null)"
+        },
+        {
+          "line": 387,
+          "text": "var menu = FindElementByTypeName(doc.rootVisualElement, \"CascadingMenuPopup\", 5);"
+        },
+        {
+          "line": 391,
+          "text": "var menu2 = FindElementByTypeName(doc.rootVisualElement, \"CascadingMenu\", 5);"
+        },
+        {
+          "line": 408,
+          "text": "private static VisualElement FindFm26FloatingDropdown()"
+        },
+        {
+          "line": 412,
+          "text": "var docs = UnityEngine.Object.FindObjectsOfType<UIDocument>();"
+        },
+        {
+          "line": 415,
+          "text": "if (doc == null || doc.rootVisualElement == null) continue;"
+        },
+        {
+          "line": 419,
+          "text": "var root = doc.rootVisualElement;"
+        },
+        {
+          "line": 420,
+          "text": "VisualElement container = null;"
+        },
+        {
+          "line": 423,
+          "text": "VisualElement c = null;"
+        },
+        {
+          "line": 431,
+          "text": "VisualElement floater = null;"
+        },
+        {
+          "line": 438,
+          "text": "// (always returns \"VisualElement\"), so count descendants instead."
+        },
+        {
+          "line": 460,
+          "text": "private static VisualElement FindDropdownContainer()"
+        },
+        {
+          "line": 477,
+          "text": "var docs = UnityEngine.Object.FindObjectsOfType<UIDocument>();"
+        },
+        {
+          "line": 480,
+          "text": "if (doc == null || doc.rootVisualElement == null)"
+        },
+        {
+          "line": 483,
+          "text": "var popup = FindElementByClassName(doc.rootVisualElement, \"unity-base-popup-container\", 5);"
+        },
+        {
+          "line": 487,
+          "text": "var listPopup = FindElementByTypeName(doc.rootVisualElement, \"ListPopup\", 5);"
+        },
+        {
+          "line": 507,
+          "text": "private static VisualElement FindDeepestCascadeList()"
+        },
+        {
+          "line": 511,
+          "text": "var rows = new List<VisualElement>();"
+        },
+        {
+          "line": 512,
+          "text": "var docs = UnityEngine.Object.FindObjectsOfType<UIDocument>();"
+        },
+        {
+          "line": 515,
+          "text": "if (doc == null || doc.rootVisualElement == null) continue;"
+        },
+        {
+          "line": 516,
+          "text": "CollectDropdownRows(doc.rootVisualElement, rows, 0, 50);"
+        },
+        {
+          "line": 528,
+          "text": "var byContainer = new Dictionary<VisualElement, int>();"
+        },
+        {
+          "line": 529,
+          "text": "var containerX = new Dictionary<VisualElement, float>();"
+        },
+        {
+          "line": 532,
+          "text": "VisualElement c;"
+        },
+        {
+          "line": 540,
+          "text": "VisualElement best = null; int bestCount = -1; float bestX = float.MinValue;"
+        },
+        {
+          "line": 553,
+          "text": "private static void CollectDropdownRows(VisualElement e, List<VisualElement> outList, int depth, int maxDepth)"
+        },
+        {
+          "line": 579,
+          "text": "private static VisualElement FindListContainer(VisualElement row)"
+        },
+        {
+          "line": 595,
+          "text": "private static VisualElement FindFloatingPopupContainer()"
+        },
+        {
+          "line": 599,
+          "text": "var docs = UnityEngine.Object.FindObjectsOfType<UIDocument>();"
+        },
+        {
+          "line": 602,
+          "text": "if (doc == null || doc.rootVisualElement == null)"
+        },
+        {
+          "line": 605,
+          "text": "var floating = FindElementByTypeName(doc.rootVisualElement, \"FloatingElement\", 4);"
+        },
+        {
+          "line": 622,
+          "text": "private static VisualElement FindPanelContainer()"
+        },
+        {
+          "line": 626,
+          "text": "// Find the UIDocument root with the most interactive content"
+        },
+        {
+          "line": 627,
+          "text": "var docs = UnityEngine.Object.FindObjectsOfType<UIDocument>();"
+        },
+        {
+          "line": 628,
+          "text": "VisualElement bestRoot = null;"
+        },
+        {
+          "line": 634,
+          "text": "if (doc == null || doc.rootVisualElement == null)"
+        },
+        {
+          "line": 637,
+          "text": "var root = doc.rootVisualElement;"
+        },
+        {
+          "line": 673,
+          "text": "Plugin.LogVerbose(\"[FM26Access] Panel container: '\" + bestDocName + \"' with \" + bestScore + \" interactive elements (from \" + docs.Count + \" UIDocuments)\");"
+        },
+        {
+          "line": 677,
+          "text": "Plugin.LogVerbose(\"[FM26Access] No panel container found (\" + docs.Count + \" UIDocuments)\");"
+        },
+        {
+          "line": 697,
+          "text": "\"Toggle\", \"TextField\", \"IntegerField\", \"FloatField\", \"SIRadioButton\","
+        },
+        {
+          "line": 702,
+          "text": "private static int CountInteractiveElements(VisualElement root, int maxDepth, int count)"
+        },
+        {
+          "line": 709,
+          "text": "// IL2CPP game controls report GetType().Name == \"VisualElement\" and don't TryCast to"
+        },
+        {
+          "line": 749,
+          "text": "// Check if it descends from NavigatableVisualElement or DiggableVisualElement"
+        },
+        {
+          "line": 755,
+          "text": "// GetType().Name returns \"VisualElement\" for ALL IL2CPP proxy types"
+        },
+        {
+          "line": 762,
+          "text": "if (!isInteractive) try { if (root.TryCast<TextField>() != null) isInteractive = true; } catch { }"
+        },
+        {
+          "line": 784,
+          "text": "/// Checks if an element descends from NavigatableVisualElement or DiggableVisualElement"
+        }
+      ],
+      "lines": 1263
+    },
+    "FootballManagerAccess/Navigation/ElementCollector.cs": {
+      "url": "https://github.com/GreenBeanGravy/FM26Access/blob/HEAD/FootballManagerAccess/Navigation/ElementCollector.cs",
+      "matches": [
+        {
+          "line": 21,
+          "text": "\"TextField\","
+        },
+        {
+          "line": 46,
+          "text": "// These don't have [focusable] but are clickable via the game's click handlers"
+        },
+        {
+          "line": 76,
+          "text": "// F90: the PanelManager overlay layer host. It is a full-screen (1679x944) focusable"
+        },
+        {
+          "line": 115,
+          "text": "public static bool IsAddNationsModalPresent(VisualElement container)"
+        },
+        {
+          "line": 119,
+          "text": "Action<VisualElement, int> rec = null;"
+        },
+        {
+          "line": 136,
+          "text": "public static List<VisualElement> CollectAddNationsShallow(VisualElement container)"
+        },
+        {
+          "line": 138,
+          "text": "var result = new List<VisualElement>();"
+        },
+        {
+          "line": 141,
+          "text": "Action<VisualElement, int> rec = null;"
+        },
+        {
+          "line": 154,
+          "text": "try { if (!e.focusable) e.focusable = true; if (e.tabIndex < 0) e.tabIndex = 0; } catch { }"
+        },
+        {
+          "line": 166,
+          "text": "public static List<VisualElement> CollectNavigableElements(VisualElement container)"
+        },
+        {
+          "line": 168,
+          "text": "var result = new List<VisualElement>();"
+        },
+        {
+          "line": 207,
+          "text": "// text data but no focusable/interactive elements. These rows still"
+        },
+        {
+          "line": 244,
+          "text": "// drop the LOOSE description SITexts the menu also renders in its info column — they"
+        },
+        {
+          "line": 268,
+          "text": "var kept = new List<VisualElement>(before);"
+        },
+        {
+          "line": 326,
+          "text": "private static void RemoveNamelessCheckboxes(List<VisualElement> elements)"
+        },
+        {
+          "line": 363,
+          "text": "/// <summary>F1: removes loose description SITexts that duplicate an FM-menu \"*FMMenu\" tile's text."
+        },
+        {
+          "line": 365,
+          "text": "/// SIText whose (≥4-char) text is contained in a tile's text — so non-FM-menu screens are untouched."
+        },
+        {
+          "line": 368,
+          "text": "internal static void RemoveFmMenuDescriptionLeak(List<VisualElement> elements)"
+        },
+        {
+          "line": 386,
+          "text": "// On the FM Menu every loose info-column SIText (\"Manage settings for this game\", \"1/32"
+        },
+        {
+          "line": 388,
+          "text": "// tile that now carries the same text + an actionable handle. Drop the loose SIText leaves"
+        },
+        {
+          "line": 395,
+          "text": "if (el.GetIl2CppType().Name != \"SIText\") continue;"
+        },
+        {
+          "line": 408,
+          "text": "private static void DeduplicateElements(List<VisualElement> elements)"
+        },
+        {
+          "line": 470,
+          "text": "private static void CollectDataTableRows(VisualElement container, List<VisualElement> result)"
+        },
+        {
+          "line": 489,
+          "text": "private static void FindTableViews(VisualElement element, List<VisualElement> result, int depth, int maxDepth)"
+        },
+        {
+          "line": 539,
+          "text": "// Make the row focusable so it can receive keyboard focus"
+        },
+        {
+          "line": 542,
+          "text": "if (!row.focusable) row.focusable = true;"
+        },
+        {
+          "line": 583,
+          "text": "private static void CollectContentPanes(VisualElement container, List<VisualElement> result)"
+        },
+        {
+          "line": 590,
+          "text": "private static void FindContentPanes(VisualElement e, List<VisualElement> result, int depth, int maxDepth)"
+        },
+        {
+          "line": 613,
+          "text": "try { if (!e.focusable) e.focusable = true; if (e.tabIndex < 0) e.tabIndex = 0; } catch { }"
+        },
+        {
+          "line": 635,
+          "text": "private static void CollectTemplateRows(VisualElement container, List<VisualElement> result)"
+        },
+        {
+          "line": 642,
+          "text": "private static void FindTemplateRows(VisualElement e, List<VisualElement> result, int depth, int maxDepth)"
+        },
+        {
+          "line": 655,
+          "text": "try { if (!e.focusable) e.focusable = true; if (e.tabIndex < 0) e.tabIndex = 0; } catch { }"
+        },
+        {
+          "line": 673,
+          "text": "private static void CollectSpeakToMeetingAnswers(VisualElement container, List<VisualElement> result)"
+        },
+        {
+          "line": 682,
+          "text": "var toneGroups = new List<VisualElement>();"
+        },
+        {
+          "line": 695,
+          "text": "private static void FindSpeakToMeetingAnswers(VisualElement e, List<VisualElement> result, int depth, int maxDepth)"
+        },
+        {
+          "line": 707,
+          "text": "// resolve its response text at FOCUS time (after the screen settles). Activation submits it."
+        },
+        {
+          "line": 710,
+          "text": "try { if (!e.focusable) e.focusable = true; if (e.tabIndex < 0) e.tabIndex = 0; } catch { }"
+        },
+        {
+          "line": 723,
+          "text": "private static void CollectRecursive(VisualElement element, List<VisualElement> result, int maxDepth)"
+        },
+        {
+          "line": 742,
+          "text": "// inert (_pruneStaleBase stays false) until the multi-area scoping is designed in a focused pass."
+        },
+        {
+          "line": 749,
+          "text": "// (the name is binding-painted, not SIText). This fixes the fragmented scouting grid."
+        },
+        {
+          "line": 754,
+          "text": "try { if (!element.focusable) element.focusable = true; if (element.tabIndex < 0) element.tabIndex = 0; } catch { }"
+        },
+        {
+          "line": 762,
+          "text": "// `DropdownRowNavigatable` — focusable=false, their label is binding-painted, and each wraps"
+        },
+        {
+          "line": 774,
+          "text": "// NOTE: deliberately do NOT set focusable/tabIndex here. These rows live in a"
+        },
+        {
+          "line": 775,
+          "text": "// hover-flyout that the game collapses the instant we mutate focus state on a"
+        },
+        {
+          "line": 777,
+          "text": "// AnnounceElement) and are made focusable just-in-time at activation."
+        },
+        {
+          "line": 785,
+          "text": "// Enterprise South Tier 6) are `SIRadioButton` with focusable=false, so IsNavigable — which"
+        },
+        {
+          "line": 786,
+          "text": "// relies on GetType().Name (always \"VisualElement\" under IL2CPP) and a focusable fallback —"
+        },
+        {
+          "line": 797,
+          "text": "try { if (!element.focusable) element.focusable = true; if (element.tabIndex < 0) element.tabIndex = 0; } catch { }"
+        },
+        {
+          "line": 817,
+          "text": "try { if (!element.focusable) element.focusable = true; if (element.tabIndex < 0) element.tabIndex = 0; } catch { }"
+        },
+        {
+          "line": 826,
+          "text": "// SIVisible wrappers with a Clickable manipulator — focusable=False, no SIButton child —"
+        },
+        {
+          "line": 837,
+          "text": "// Each is a BindingExpect wrapper holding a readable SIText \"GroupTitle\" (Positive /"
+        },
+        {
+          "line": 838,
+          "text": "// Neutral / Negative / Cautious / …). They're focusable=False with a Clickable"
+        },
+        {
+          "line": 870,
+          "text": "try { if (!element.focusable) element.focusable = true; if (element.tabIndex < 0) element.tabIndex = 0; } catch { }"
+        },
+        {
+          "line": 877,
+          "text": "VisualElement gch = null; try { gch = element.ElementAt(gi); } catch { }"
+        },
+        {
+          "line": 888,
+          "text": "// not focusable/navigable, so the question went unread. Collect it as a read-only item"
+        },
+        {
+          "line": 896,
+          "text": "try { if (!element.focusable) element.focusable = true; if (element.tabIndex < 0) element.tabIndex = 0; } catch { }"
+        },
+        {
+          "line": 907,
+          "text": "// inner description SIText leaked as loose, non-actionable \"Content\" items. Collect each as"
+        },
+        {
+          "line": 924,
+          "text": "try { if (!element.focusable) element.focusable = true; if (element.tabIndex < 0) element.tabIndex = 0; } catch { }"
+        },
+        {
+          "line": 1000,
+          "text": "\"TextField\", \"Slider\", \"BaseSlider`1\", \"Label\""
+        },
+        {
+          "line": 1005,
+          "text": "/// GetType().Name returns \"VisualElement\" for ALL IL2CPP proxy types,"
+        },
+        {
+          "line": 1008,
+          "text": "private static bool IsInteractiveViaTryCast(VisualElement element)"
+        },
+        {
+          "line": 1013,
+          "text": "try { if (element.TryCast<TextField>() != null) return true; } catch { }"
+        },
+        {
+          "line": 1018,
+          "text": "private static bool IsNavigable(VisualElement element)"
+        },
+        {
+          "line": 1045,
+          "text": "// GetType().Name returns \"VisualElement\" for ALL IL2CPP proxy types."
+        },
+        {
+          "line": 1058,
+          "text": "// Check if it descends from NavigatableVisualElement or a known interactive base type"
+        },
+        {
+          "line": 1070,
+          "text": "// For unknown types, also check focusability"
+        },
+        {
+          "line": 1076,
+          "text": "if (NavigationUtils.CanVisualElementBeFocused(element))"
+        },
+        {
+          "line": 1084,
+          "text": "// Direct focusable check as fallback (catches dialog buttons etc.)"
+        },
+        {
+          "line": 1087,
+          "text": "if (element.focusable && element.tabIndex >= 0)"
+        },
+        {
+          "line": 1098,
+          "text": "\"Button\", \"Toggle\", \"DropdownField\", \"TextField\", \"BaseField`1\","
+        },
+        {
+          "line": 1102,
+          "text": "private static bool IsAtomicInteractive(VisualElement element)"
+        },
+        {
+          "line": 1106,
+          "text": "// / Nationality on the manager Biography step) contains an inner SearchBox TextField; without"
+        },
+        {
+          "line": 1109,
+          "text": "// \"VisualElement\" for all IL2CPP proxies, so detect by the real IL2CPP type name."
+        },
+        {
+          "line": 1150,
+          "text": "while (type != null && type != typeof(VisualElement) && type != typeof(object))"
+        },
+        {
+          "line": 1162,
+          "text": "private static bool HasNavigableChildren(VisualElement element)"
+        },
+        {
+          "line": 1186,
+          "text": "private static bool IsNavigatableType(VisualElement element)"
+        },
+        {
+          "line": 1188,
+          "text": "// Walk the type hierarchy to check if it descends from NavigatableVisualElement"
+        },
+        {
+          "line": 1192,
+          "text": "while (type != null && type != typeof(VisualElement) && type != typeof(object))"
+        },
+        {
+          "line": 1194,
+          "text": "if (type.Name == \"NavigatableVisualElement\" || type.Name == \"DiggableVisualElement\")"
+        },
+        {
+          "line": 1207,
+          "text": "/// Checks if element descends from NavigatableVisualElement OR from a known interactive"
+        }
+      ],
+      "lines": 1295
+    },
+    "FootballManagerAccess/Navigation/TextEntryController.cs": {
+      "url": "https://github.com/GreenBeanGravy/FM26Access/blob/HEAD/FootballManagerAccess/Navigation/TextEntryController.cs",
+      "matches": [
+        {
+          "line": 12,
+          "text": "/// In-mod text entry for blind users. FM's UI-Toolkit TextFields accept a programmatic"
+        },
+        {
+          "line": 13,
+          "text": "/// value, but a blind player has no way to give the native field keyboard focus and type"
+        },
+        {
+          "line": 27,
+          "text": "private static TextField _field;"
+        },
+        {
+          "line": 28,
+          "text": "// The SI.Bindable wrapper that owns the inner TextField (when the field is data-bound)."
+        },
+        {
+          "line": 29,
+          "text": "// Writing only the inner TextField.value updates the VIEW but never the bound data MODEL —"
+        },
+        {
+          "line": 41,
+          "text": "/// True if <paramref name=\"el\"/> is, or wraps, an editable (non-read-only) TextField."
+        },
+        {
+          "line": 42,
+          "text": "/// On success <paramref name=\"field\"/> is that TextField. FM wraps the real TextField"
+        },
+        {
+          "line": 45,
+          "text": "public static bool TryGetEditableField(VisualElement el, out TextField field)"
+        },
+        {
+          "line": 52,
+          "text": "var direct = el.TryCast<TextField>();"
+        },
+        {
+          "line": 62,
+          "text": "var found = FindTextField(el, 8);"
+        },
+        {
+          "line": 71,
+          "text": "private static bool IsReadOnly(TextField tf)"
+        },
+        {
+          "line": 76,
+          "text": "private static TextField FindTextField(VisualElement el, int depth)"
+        },
+        {
+          "line": 83,
+          "text": "VisualElement c = null;"
+        },
+        {
+          "line": 86,
+          "text": "try { var tf = c.TryCast<TextField>(); if (tf != null) return tf; } catch { }"
+        },
+        {
+          "line": 87,
+          "text": "var r = FindTextField(c, depth - 1);"
+        },
+        {
+          "line": 94,
+          "text": "/// Find the SI.Bindable.BindableTextEditBox that owns this field, if any. The focused"
+        },
+        {
+          "line": 96,
+          "text": "/// the inner field. Returns null for a plain (unwrapped) TextField (e.g. the save-name box)."
+        },
+        {
+          "line": 98,
+          "text": "private static BindableTextEditBox FindWrapper(VisualElement el, TextField field)"
+        },
+        {
+          "line": 100,
+          "text": "VisualElement cur = el;"
+        },
+        {
+          "line": 117,
+          "text": "/// not (and does not wrap) an editable TextField."
+        },
+        {
+          "line": 119,
+          "text": "public static bool Begin(VisualElement el)"
+        },
+        {
+          "line": 121,
+          "text": "TextField field;"
+        },
+        {
+          "line": 133,
+          "text": "// we own it. Otherwise the native editor and our writes both mutate the same TextField"
+        },
+        {
+          "line": 152,
+          "text": "private static string DeriveLabel(VisualElement el, TextField field)"
+        },
+        {
+          "line": 254,
+          "text": "// the wrapper. The inner TextField.value setter alone is dead here: SyncDisplay already"
+        },
+        {
+          "line": 422,
+          "text": "/// ~12-row window ever exists as VisualElements — navigating the opened list could never reach"
+        },
+        {
+          "line": 441,
+          "text": "public static bool TryBegin(VisualElement el)"
+        },
+        {
+          "line": 471,
+          "text": "// FM repaints the dropdown's displayed value SIText a FRAME AFTER SelectedIndex changes, so reading"
+        },
+        {
+          "line": 482,
+          "text": "// Announce the previous step's value now that its display SIText has settled."
+        },
+        {
+          "line": 499,
+          "text": "_announcePending = true;   // value SIText paints next frame"
+        },
+        {
+          "line": 515,
+          "text": "// Read the dropdown's visible selected-value text directly (the inner SIText the control"
+        },
+        {
+          "line": 523,
+          "text": "private static string FindValueText(VisualElement e, int depth)"
+        },
+        {
+          "line": 529,
+          "text": "VisualElement c = null; try { c = e.ElementAt(i); } catch { }"
+        },
+        {
+          "line": 531,
+          "text": "try { var t = c.TryCast<SIText>(); if (t != null) { var s = t.text; if (!string.IsNullOrEmpty(s)) return s; } } catch { }"
+        }
+      ],
+      "lines": 562
+    },
+    "FootballManagerAccess/Tools/UIElementDumper.cs": {
+      "url": "https://github.com/GreenBeanGravy/FM26Access/blob/HEAD/FootballManagerAccess/Tools/UIElementDumper.cs",
+      "matches": [
+        {
+          "line": 15,
+          "text": "/// Dumps the FULL VisualElement tree from all UIDocuments to file and clipboard."
+        },
+        {
+          "line": 87,
+          "text": "var docs = UnityEngine.Object.FindObjectsOfType<UIDocument>();"
+        },
+        {
+          "line": 88,
+          "text": "sb.AppendLine(\"Found \" + docs.Count + \" UIDocuments\");"
+        },
+        {
+          "line": 95,
+          "text": "if (doc == null || doc.rootVisualElement == null)"
+        },
+        {
+          "line": 99,
+          "text": "var root = doc.rootVisualElement;"
+        },
+        {
+          "line": 103,
+          "text": "sb.AppendLine(\"UIDocument: '\" + docName + \"' rootChildren=\" + childCount);"
+        },
+        {
+          "line": 172,
+          "text": "/// interactivity markers, focusability, enabled state, and child count."
+        },
+        {
+          "line": 176,
+          "text": "private static int DumpElementRecursive(StringBuilder sb, VisualElement el, int depth, int maxDepth,"
+        },
+        {
+          "line": 224,
+          "text": "// Method 1: TryCast to SIText (game's text element, extends TextElement)"
+        },
+        {
+          "line": 227,
+          "text": "var siText = el.TryCast<SIText>();"
+        },
+        {
+          "line": 228,
+          "text": "if (siText != null)"
+        },
+        {
+          "line": 230,
+          "text": "directText = siText.text ?? \"\";"
+        },
+        {
+          "line": 263,
+          "text": "// Method 4: TryCast to TextField (get value)"
+        },
+        {
+          "line": 268,
+          "text": "var tf = el.TryCast<TextField>();"
+        },
+        {
+          "line": 370,
+          "text": "// Focusable info"
+        },
+        {
+          "line": 371,
+          "text": "string focusInfo = \"\";"
+        },
+        {
+          "line": 374,
+          "text": "if (el.focusable)"
+        },
+        {
+          "line": 375,
+          "text": "focusInfo = \" [focusable]\";"
+        },
+        {
+          "line": 398,
+          "text": "\"highlighted\", \"selected\", \"active\", \"focused\", \"hidden\","
+        },
+        {
+          "line": 434,
+          "text": "// Check NavigatableVisualElement / DiggableVisualElement"
+        },
+        {
+          "line": 439,
+          "text": "while (type != null && type != typeof(VisualElement) && type != typeof(object))"
+        },
+        {
+          "line": 441,
+          "text": "if (type.Name == \"NavigatableVisualElement\")"
+        },
+        {
+          "line": 446,
+          "text": "if (type.Name == \"DiggableVisualElement\")"
+        },
+        {
+          "line": 479,
+          "text": "+ focusInfo + enabledInfo + navigatableInfo + interactiveInfo + visInfo"
+        },
+        {
+          "line": 493,
+          "text": "if (!isHidden && (isInteractive || isTile || !string.IsNullOrEmpty(focusInfo) || !string.IsNullOrEmpty(navigatableInfo)))"
+        },
+        {
+          "line": 538,
+          "text": "private static string CollectAllChildText(VisualElement element, int maxDepth)"
+        },
+        {
+          "line": 552,
+          "text": "private static void CollectAllTextRecursive(VisualElement element, List<string> texts, int maxDepth)"
+        },
+        {
+          "line": 562,
+          "text": "var siText = element.TryCast<SIText>();"
+        },
+        {
+          "line": 563,
+          "text": "if (siText != null) text = siText.text;"
+        }
+      ],
+      "lines": 615
+    },
+    "installer/installer.py": {
+      "url": "https://github.com/GreenBeanGravy/FM26Access/blob/HEAD/installer/installer.py",
+      "matches": [
+        {
+          "line": 8,
+          "text": "It also applies the doorstop `ignore_disable_switch = true` fix. This is required"
+        },
+        {
+          "line": 9,
+          "text": "because FM26 self-relaunches with the DOORSTOP_DISABLE environment variable set;"
+        },
+        {
+          "line": 35,
+          "text": "DOORSTOP_CONFIG = \"doorstop_config.ini\""
+        },
+        {
+          "line": 183,
+          "text": "entries (winhttp.dll, doorstop_config.ini, BepInEx/, ...) map 1-to-1 onto the"
+        },
+        {
+          "line": 190,
+          "text": "def patch_doorstop(game_dir: str) -> bool:"
+        },
+        {
+          "line": 192,
+          "text": "Ensure `ignore_disable_switch = true` in doorstop_config.ini so the mod survives"
+        },
+        {
+          "line": 193,
+          "text": "FM26's self-relaunch (which sets DOORSTOP_DISABLE). Returns True if the file was"
+        },
+        {
+          "line": 196,
+          "text": "cfg = os.path.join(game_dir, DOORSTOP_CONFIG)"
+        },
+        {
+          "line": 203,
+          "text": "if re.match(r\"\\s*ignore_disable_switch\\s*=\", line, re.IGNORECASE):"
+        },
+        {
+          "line": 204,
+          "text": "lines[i] = \"ignore_disable_switch = true\""
+        },
+        {
+          "line": 209,
+          "text": "if line.strip().lower() in (\"[general]\", \"[unitydoorstop]\"):"
+        },
+        {
+          "line": 210,
+          "text": "lines.insert(i + 1, \"ignore_disable_switch = true\")"
+        },
+        {
+          "line": 213,
+          "text": "lines.append(\"ignore_disable_switch = true\")"
+        },
+        {
+          "line": 285,
+          "text": "status(\"Applying doorstop fix...\")"
+        },
+        {
+          "line": 286,
+          "text": "if patch_doorstop(game_dir):"
+        },
+        {
+          "line": 287,
+          "text": "log(\"Set 'ignore_disable_switch = true' in doorstop_config.ini.\")"
+        },
+        {
+          "line": 289,
+          "text": "log(\"doorstop_config.ini not found yet - it will appear after the first launch; \""
+        }
+      ],
+      "lines": 594
+    },
+    "README.md": {
+      "url": "https://github.com/GreenBeanGravy/FM26Access/blob/HEAD/README.md",
+      "matches": [
+        {
+          "line": 31,
+          "text": "applies the doorstop fix described below. Then all you need to do is start the game!"
+        },
+        {
+          "line": 41,
+          "text": "> `DOORSTOP_DISABLE` environment variable, which makes the second (real) process skip BepInEx. Fix it by"
+        },
+        {
+          "line": 42,
+          "text": "> setting `ignore_disable_switch = true` in `Football Manager 26/doorstop_config.ini`. (The automated"
+        },
+        {
+          "line": 51,
+          "text": "| `Enter` / `Space` | Activate the focused item |"
+        }
+      ],
+      "lines": 89
+    }
+  },
+  "oasis1701/footballmanager-accessibility": {
+    "FM26Access/Patches/SIButtonTextPatch.cs": {
+      "url": "https://github.com/oasis1701/footballmanager-accessibility/blob/HEAD/FM26Access/Patches/SIButtonTextPatch.cs",
+      "matches": [
+        {
+          "line": 15,
+          "text": "[HarmonyPatch]"
+        },
+        {
+          "line": 19,
+          "text": "// Using IntPtr as key because VisualElement doesn't have a reliable GetHashCode for IL2CPP"
+        },
+        {
+          "line": 29,
+          "text": "[HarmonyPatch(typeof(SIButton), nameof(SIButton.m_staticText), MethodType.Setter)]"
+        },
+        {
+          "line": 57,
+          "text": "public static string GetCachedLabel(VisualElement element)"
+        },
+        {
+          "line": 86,
+          "text": "public static void CacheLabel(VisualElement element, string label)"
+        }
+      ],
+      "lines": 109
+    },
+    "FM26Access/UI/TextExtractor.cs": {
+      "url": "https://github.com/oasis1701/footballmanager-accessibility/blob/HEAD/FM26Access/UI/TextExtractor.cs",
+      "matches": [
+        {
+          "line": 14,
+          "text": "/// including Sports Interactive custom elements (SIText, SIButton, etc.)."
+        },
+        {
+          "line": 19,
+          "text": "private static readonly System.Collections.Generic.Dictionary<IntPtr, VisualElement> _bindingRootCache = new();"
+        },
+        {
+          "line": 28,
+          "text": "private static VisualElement FindBindingRoot(VisualElement element)"
+        },
+        {
+          "line": 69,
+          "text": "private static string FindLabelBySemanticName(VisualElement bindingRoot, VisualElement exclude)"
+        },
+        {
+          "line": 76,
+          "text": "var descText = bindingRoot.Q<TextElement>(name: \"desc\", className: (string)null);"
+        },
+        {
+          "line": 83,
+          "text": "var labelEl = bindingRoot.Q<TextElement>(name: name, className: (string)null);"
+        },
+        {
+          "line": 88,
+          "text": "// Priority 3: Any SIText element within the BindingRoot"
+        },
+        {
+          "line": 89,
+          "text": "var allTexts = bindingRoot.Query<TextElement>(name: (string)null, className: (string)null).ToList();"
+        },
+        {
+          "line": 95,
+          "text": "// Check if this is an SIText element"
+        },
+        {
+          "line": 97,
+          "text": "if (typeName.Contains(\"SIText\"))"
+        },
+        {
+          "line": 114,
+          "text": "private static string FindLabelWithinBindingRoot(VisualElement element)"
+        },
+        {
+          "line": 128,
+          "text": "public static string FindSectionContext(VisualElement element)"
+        },
+        {
+          "line": 188,
+          "text": "private static string ExtractSectionHeaderFromElement(VisualElement element)"
+        },
+        {
+          "line": 195,
+          "text": "var allTexts = element.Query<TextElement>(name: (string)null, className: (string)null).ToList();"
+        },
+        {
+          "line": 238,
+          "text": "private static string ExtractDescriptionText(VisualElement element)"
+        },
+        {
+          "line": 245,
+          "text": "var allTexts = element.Query<TextElement>(name: (string)null, className: (string)null).ToList();"
+        },
+        {
+          "line": 271,
+          "text": "/// Extracts human-readable text from any VisualElement."
+        },
+        {
+          "line": 276,
+          "text": "public static string ExtractText(VisualElement element)"
+        },
+        {
+          "line": 320,
+          "text": "typeName.Contains(\"NavigatableVisualElement\") ||"
+        },
+        {
+          "line": 321,
+          "text": "typeName.Contains(\"SITextField\") ||"
+        },
+        {
+          "line": 322,
+          "text": "typeName.Contains(\"SITextInput\") ||"
+        },
+        {
+          "line": 323,
+          "text": "element is TextField)"
+        },
+        {
+          "line": 369,
+          "text": "private static string TryGetSIButtonText(VisualElement element)"
+        },
+        {
+          "line": 400,
+          "text": "private static string TryGetSICheckBoxLabel(VisualElement element)"
+        },
+        {
+          "line": 412,
+          "text": "private static string FindMeaningfulChildText(VisualElement element)"
+        },
+        {
+          "line": 416,
+          "text": "var allTexts = element.Query<TextElement>(name: (string)null, className: (string)null).ToList();"
+        },
+        {
+          "line": 489,
+          "text": "private static string FindCheckboxLabel(VisualElement checkbox)"
+        },
+        {
+          "line": 518,
+          "text": "var allTexts = sibling.Query<TextElement>(name: (string)null, className: (string)null).ToList();"
+        },
+        {
+          "line": 558,
+          "text": "private static bool IsAncestorOf(VisualElement potentialAncestor, VisualElement element)"
+        },
+        {
+          "line": 574,
+          "text": "public static string GetToggleStateString(VisualElement element)"
+        },
+        {
+          "line": 587,
+          "text": "public static bool? GetToggleState(VisualElement element)"
+        },
+        {
+          "line": 616,
+          "text": "VisualElement checkmark = null;"
+        },
+        {
+          "line": 658,
+          "text": "public static string GetRadioButtonStateString(VisualElement element)"
+        },
+        {
+          "line": 670,
+          "text": "public static bool? GetRadioButtonState(VisualElement element)"
+        },
+        {
+          "line": 695,
+          "text": "public static string GetButtonSelectionState(VisualElement element)"
+        },
+        {
+          "line": 730,
+          "text": "public static string GetDropdownValue(VisualElement element)"
+        },
+        {
+          "line": 756,
+          "text": "var textEl = element.Q<TextElement>();"
+        },
+        {
+          "line": 772,
+          "text": "/// Gets the IL2CPP type name for a VisualElement."
+        },
+        {
+          "line": 775,
+          "text": "public static string GetIL2CppTypeName(VisualElement element)"
+        },
+        {
+          "line": 838,
+          "text": "public static bool IsCloseButton(VisualElement element)"
+        },
+        {
+          "line": 868,
+          "text": "var allTexts = element.Query<TextElement>(name: (string)null, className: (string)null).ToList();"
+        },
+        {
+          "line": 887,
+          "text": "public static bool IsTableHeader(VisualElement element)"
+        },
+        {
+          "line": 903,
+          "text": "public static string ExtractTableHeaderData(VisualElement headerElement)"
+        },
+        {
+          "line": 909,
+          "text": "// Walk up to find the header container (parent of focused header cell)"
+        },
+        {
+          "line": 939,
+          "text": "public static bool IsTableRowNavigatable(VisualElement element)"
+        },
+        {
+          "line": 952,
+          "text": "public static VisualElement FindTableRowAncestor(VisualElement element)"
+        },
+        {
+          "line": 981,
+          "text": "public static string ExtractTableRowData(VisualElement tableRow)"
+        },
+        {
+          "line": 1017,
+          "text": "private static string ExtractCellText(VisualElement cell)"
+        },
+        {
+          "line": 1053,
+          "text": "private static void CollectTextFromCell(VisualElement element, System.Collections.Generic.List<string> textParts)"
+        },
+        {
+          "line": 1147,
+          "text": "public static string FindSectionHeader(VisualElement element)"
+        },
+        {
+          "line": 1191,
+          "text": "var allTexts = sibling.Query<TextElement>(name: (string)null, className: (string)null).ToList();"
+        },
+        {
+          "line": 1252,
+          "text": "public static string FindFormFieldLabel(VisualElement element)"
+        },
+        {
+          "line": 1321,
+          "text": "private static string ExtractLabelFromSibling(VisualElement sibling)"
+        },
+        {
+          "line": 1331,
+          "text": "var allTexts = sibling.Query<TextElement>(name: (string)null, className: (string)null).ToList();"
+        },
+        {
+          "line": 1369,
+          "text": "/// Includes all text-bearing elements, not just focusable ones."
+        },
+        {
+          "line": 1372,
+          "text": "public static bool IsReadableElement(VisualElement element)"
+        },
+        {
+          "line": 1384,
+          "text": "if (typeName.Contains(\"SIText\")) return true;"
+        },
+        {
+          "line": 1438,
+          "text": "public static string GetReadableTypeHint(VisualElement element)"
+        },
+        {
+          "line": 1472,
+          "text": "if (typeName.Contains(\"SIText\")) return \"text\";"
+        }
+      ],
+      "lines": 1476
+    },
+    "FM26Access/UI/UIScanner.cs": {
+      "url": "https://github.com/oasis1701/footballmanager-accessibility/blob/HEAD/FM26Access/UI/UIScanner.cs",
+      "matches": [
+        {
+          "line": 82,
+          "text": "sb.AppendLine($\"Active Scene: {SceneManager.GetActiveScene().name}\");"
+        },
+        {
+          "line": 93,
+          "text": "// UI Toolkit (UIDocument) scan - THIS IS WHERE FM26 UI ACTUALLY LIVES"
+        },
+        {
+          "line": 94,
+          "text": "ScanUIDocuments(sb);"
+        },
+        {
+          "line": 268,
+          "text": "var sceneCount = SceneManager.sceneCount;"
+        },
+        {
+          "line": 275,
+          "text": "var scene = SceneManager.GetSceneAt(i);"
+        },
+        {
+          "line": 354,
+          "text": "/// Scans all UIDocument components and their VisualElement trees."
+        },
+        {
+          "line": 358,
+          "text": "private void ScanUIDocuments(StringBuilder sb)"
+        },
+        {
+          "line": 360,
+          "text": "sb.AppendLine(\"=== UI TOOLKIT (UIDOCUMENT) SCAN ===\");"
+        },
+        {
+          "line": 364,
+          "text": "// Find all UIDocument components in the scene"
+        },
+        {
+          "line": 365,
+          "text": "var uiDocuments = Resources.FindObjectsOfTypeAll<UIDocument>();"
+        },
+        {
+          "line": 366,
+          "text": "sb.AppendLine($\"Found {uiDocuments.Length} UIDocument(s)\");"
+        },
+        {
+          "line": 369,
+          "text": "foreach (var doc in uiDocuments)"
+        },
+        {
+          "line": 376,
+          "text": "sb.AppendLine($\"--- UIDocument #{docIndex}: {goName} (Scene: {sceneName}) ---\");"
+        },
+        {
+          "line": 378,
+          "text": "var root = doc.rootVisualElement;"
+        },
+        {
+          "line": 382,
+          "text": "ScanVisualElement(root, sb, 0, 15); // Max depth 15"
+        },
+        {
+          "line": 386,
+          "text": "sb.AppendLine(\"  (rootVisualElement is null)\");"
+        },
+        {
+          "line": 391,
+          "text": "sb.AppendLine($\"  ERROR scanning UIDocument: {ex.Message}\");"
+        },
+        {
+          "line": 399,
+          "text": "Plugin.Log.LogError($\"UIDocument scan error: {ex}\");"
+        },
+        {
+          "line": 404,
+          "text": "/// Recursively scans a VisualElement and its children."
+        },
+        {
+          "line": 407,
+          "text": "private void ScanVisualElement(VisualElement element, StringBuilder sb, int depth, int maxDepth)"
+        },
+        {
+          "line": 458,
+          "text": "TryExtractVisualElementText(element, sb, indent);"
+        },
+        {
+          "line": 479,
+          "text": "typeName.Contains(\"TextField\") || typeName.Contains(\"Slider\") ||"
+        },
+        {
+          "line": 491,
+          "text": "var child = element[i]; // VisualElement indexer"
+        },
+        {
+          "line": 492,
+          "text": "ScanVisualElement(child, sb, depth + 1, maxDepth);"
+        },
+        {
+          "line": 505,
+          "text": "/// Tries to extract text content from a VisualElement."
+        },
+        {
+          "line": 508,
+          "text": "private void TryExtractVisualElementText(VisualElement element, StringBuilder sb, string indent)"
+        },
+        {
+          "line": 557,
+          "text": "/// Finds the PanelManager UIDocument and returns its root element."
+        },
+        {
+          "line": 560,
+          "text": "public VisualElement GetPanelManagerRoot()"
+        },
+        {
+          "line": 564,
+          "text": "var uiDocuments = Resources.FindObjectsOfTypeAll<UIDocument>();"
+        },
+        {
+          "line": 565,
+          "text": "foreach (var doc in uiDocuments)"
+        },
+        {
+          "line": 569,
+          "text": "return doc.rootVisualElement;"
+        },
+        {
+          "line": 585,
+          "text": "public (VisualElement panel, string panelName) GetActivePanel()"
+        },
+        {
+          "line": 650,
+          "text": "public (VisualElement container, string name, bool isDialog) GetTopmostContainer()"
+        },
+        {
+          "line": 692,
+          "text": "private VisualElement FindTopmostDialog(VisualElement root)"
+        },
+        {
+          "line": 698,
+          "text": "var candidates = new System.Collections.Generic.List<(VisualElement element, int layerIndex)>();"
+        },
+        {
+          "line": 723,
+          "text": "private void SearchForDialogs(VisualElement element, System.Collections.Generic.List<(VisualElement, int)> candidates, int depth)"
+        },
+        {
+          "line": 774,
+          "text": "navController.RefreshFocusableElements(panel, panelName);"
+        },
+        {
+          "line": 796,
+          "text": "private int CountDescendants(VisualElement element)"
+        }
+      ],
+      "lines": 807
+    },
+    "FM26Access/Plugin.cs": {
+      "url": "https://github.com/oasis1701/footballmanager-accessibility/blob/HEAD/FM26Access/Plugin.cs",
+      "matches": [
+        {
+          "line": 33,
+          "text": "// This MUST be done before using AddComponent"
+        },
+        {
+          "line": 35,
+          "text": "ClassInjector.RegisterTypeInIl2Cpp<AccessibilityManager>();"
+        },
+        {
+          "line": 36,
+          "text": "ClassInjector.RegisterTypeInIl2Cpp<UIScanner>();"
+        },
+        {
+          "line": 37,
+          "text": "ClassInjector.RegisterTypeInIl2Cpp<NavigationController>();"
+        },
+        {
+          "line": 38,
+          "text": "ClassInjector.RegisterTypeInIl2Cpp<FocusListener>();"
+        },
+        {
+          "line": 39,
+          "text": "ClassInjector.RegisterTypeInIl2Cpp<ReadingMode>();"
+        },
+        {
+          "line": 58,
+          "text": "_managerObject.AddComponent<AccessibilityManager>();"
+        },
+        {
+          "line": 59,
+          "text": "_managerObject.AddComponent<UIScanner>();"
+        },
+        {
+          "line": 60,
+          "text": "_managerObject.AddComponent<NavigationController>();"
+        },
+        {
+          "line": 61,
+          "text": "_managerObject.AddComponent<FocusListener>();"
+        },
+        {
+          "line": 62,
+          "text": "_managerObject.AddComponent<ReadingMode>();"
+        }
+      ],
+      "lines": 97
+    },
+    "README.md": {
+      "url": "https://github.com/oasis1701/footballmanager-accessibility/blob/HEAD/README.md",
+      "matches": [
+        {
+          "line": 7,
+          "text": "- **Focus-based navigation announcements** - Piggybacks on the game's native keyboard navigation to announce focused elements"
+        },
+        {
+          "line": 36,
+          "text": "| Tab | Focus next element |"
+        },
+        {
+          "line": 41,
+          "text": "| Ctrl+Shift+D | Toggle debug mode (logs focus info) |"
+        },
+        {
+          "line": 43,
+          "text": "| Ctrl+Shift+W | \"Where am I?\" - Announce current focus |"
+        },
+        {
+          "line": 70,
+          "text": "The mod monitors `FMNavigationManager.CurrentFocus` to detect when the player navigates to a new UI element. When focus changes, it extracts relevant information (label, type, state) and sends it to NVDA for announcement."
+        }
+      ],
+      "lines": 81
+    }
+  },
+  "LionelFW/fm26ultrawidefix": {
+    "Plugin.cs": {
+      "url": "https://github.com/LionelFW/fm26ultrawidefix/blob/HEAD/Plugin.cs",
+      "matches": [
+        {
+          "line": 57,
+          "text": "ClassInjector.RegisterTypeInIl2Cpp<PanelScaler>();"
+        },
+        {
+          "line": 60,
+          "text": "go.AddComponent<PanelScaler>();"
+        }
+      ],
+      "lines": 64
+    },
+    "PanelScaler.cs": {
+      "url": "https://github.com/LionelFW/fm26ultrawidefix/blob/HEAD/PanelScaler.cs",
+      "matches": [
+        {
+          "line": 32,
+          "text": "SceneManager.sceneLoaded += new Action<Scene, LoadSceneMode>(OnSceneLoaded);"
+        },
+        {
+          "line": 48,
+          "text": "// Expand UIDocument roots to fill the extra horizontal logical space."
+        },
+        {
+          "line": 53,
+          "text": "ExpandUIDocumentRoots();"
+        },
+        {
+          "line": 121,
+          "text": "// Tracks the last height ratio applied so ExpandUIDocumentRoots can compute thresholds."
+        },
+        {
+          "line": 191,
+          "text": "private static void ExpandUIDocumentRoots()"
+        },
+        {
+          "line": 204,
+          "text": "UIDocument[] docs = null;"
+        },
+        {
+          "line": 207,
+          "text": "docs = GameObject.FindObjectsOfType<UIDocument>();"
+        },
+        {
+          "line": 211,
+          "text": "var root = doc.rootVisualElement;"
+        },
+        {
+          "line": 218,
+          "text": "Plugin.Log.LogDebug($\"[PanelScaler] ExpandUIDocumentRoots: {ex.Message}\");"
+        },
+        {
+          "line": 232,
+          "text": "var root = doc.rootVisualElement;"
+        },
+        {
+          "line": 252,
+          "text": "var root = doc.rootVisualElement;"
+        },
+        {
+          "line": 274,
+          "text": "private static void ExpandElement(VisualElement ve, int depth, float threshold, bool skipExpansion = false)"
+        },
+        {
+          "line": 354,
+          "text": "private static void ExpandCardTemplates(VisualElement ve, int depth)"
+        },
+        {
+          "line": 378,
+          "text": "private static bool LooksLikeCardTemplate(VisualElement ve)"
+        },
+        {
+          "line": 389,
+          "text": "private static void ApplyExplicitWidth(VisualElement ve, float pixelWidth)"
+        },
+        {
+          "line": 404,
+          "text": "private static void ScanForGridLayouts(VisualElement ve, int depth)"
+        },
+        {
+          "line": 417,
+          "text": "private static void ScaleGridTiles(VisualElement container)"
+        },
+        {
+          "line": 427,
+          "text": "VisualElement percentChild  = null;"
+        },
+        {
+          "line": 493,
+          "text": "private static bool ParentIsRowFlex(VisualElement ve)"
+        },
+        {
+          "line": 541,
+          "text": "private static float TryGetLayoutWidth(VisualElement ve)"
+        },
+        {
+          "line": 573,
+          "text": "// Expands a VisualElement to fill available width and removes centering margins."
+        },
+        {
+          "line": 574,
+          "text": "private static void ForceFullWidth(VisualElement ve)"
+        },
+        {
+          "line": 595,
+          "text": "Plugin.Log.LogInfo(\"=== VE hierarchy dump (UIDocuments) ===\");"
+        },
+        {
+          "line": 598,
+          "text": "var docs = GameObject.FindObjectsOfType<UIDocument>();"
+        },
+        {
+          "line": 599,
+          "text": "Plugin.Log.LogInfo($\"  UIDocument count: {docs.Length}\");"
+        },
+        {
+          "line": 603,
+          "text": "Plugin.Log.LogInfo($\"  [UIDocument] GO={doc.gameObject.name}\");"
+        },
+        {
+          "line": 604,
+          "text": "var root = doc.rootVisualElement;"
+        },
+        {
+          "line": 616,
+          "text": "private static void DumpVE(VisualElement ve, int depth, int maxDepth)"
+        }
+      ],
+      "lines": 722
+    },
+    "UltrawidePatches.cs": {
+      "url": "https://github.com/LionelFW/fm26ultrawidefix/blob/HEAD/UltrawidePatches.cs",
+      "matches": [
+        {
+          "line": 7,
+          "text": "[HarmonyPatch]"
+        },
+        {
+          "line": 18,
+          "text": "[HarmonyPatch(typeof(PanelSettings), nameof(PanelSettings.ApplyPanelSettings))]"
+        },
+        {
+          "line": 30,
+          "text": "[HarmonyPatch(typeof(Screen), nameof(Screen.SetResolution), typeof(int), typeof(int), typeof(FullScreenMode))]"
+        }
+      ],
+      "lines": 50
+    },
+    "README.md": {
+      "url": "https://github.com/LionelFW/fm26ultrawidefix/blob/HEAD/README.md",
+      "matches": [
+        {
+          "line": 63,
+          "text": "The UI system is not standard Unity. FM26 uses Unity UI Toolkit (`PanelSettings`, `VisualElement`, `UIDocument`), not uGUI/Canvas. Fixes that work for other Unity games via `CanvasScaler` don't apply here. If you're researching a layout issue, the `DiagnosticDump` config option will log the full `Vi"
+        }
+      ],
+      "lines": 71
+    },
+    "LICENSE.md": {
+      "url": "https://github.com/LionelFW/fm26ultrawidefix/blob/HEAD/LICENSE.md",
+      "matches": [],
+      "lines": 21
+    }
+  },
+  "huwie3d/SceneLoader": {
+    "MyFirstPlugin/Plugin.cs": {
+      "url": "https://github.com/huwie3d/SceneLoader/blob/HEAD/MyFirstPlugin/Plugin.cs",
+      "matches": [
+        {
+          "line": 32,
+          "text": "internal static Type pendingAssetBundleType = null;"
+        },
+        {
+          "line": 41,
+          "text": "ClassInjector.RegisterTypeInIl2Cpp<SceneLoaderMonoBehaviour>();"
+        },
+        {
+          "line": 46,
+          "text": "var component = go.AddComponent<SceneLoaderMonoBehaviour>();"
+        },
+        {
+          "line": 96,
+          "text": "Log.LogInfo($\"Loading AssetBundle from: {fullBundlePath}\");"
+        },
+        {
+          "line": 98,
+          "text": "// AssetBundle is in a forwarded assembly, so we need to load it at runtime"
+        },
+        {
+          "line": 99,
+          "text": "// Get the AssetBundle type from the forwarded assembly"
+        },
+        {
+          "line": 100,
+          "text": "Type assetBundleType = Type.GetType(\"UnityEngine.AssetBundle, UnityEngine.AssetBundleModule\");"
+        },
+        {
+          "line": 101,
+          "text": "if (assetBundleType == null)"
+        },
+        {
+          "line": 106,
+          "text": "assetBundleType = assembly.GetType(\"UnityEngine.AssetBundle\");"
+        },
+        {
+          "line": 107,
+          "text": "if (assetBundleType != null) break;"
+        },
+        {
+          "line": 111,
+          "text": "if (assetBundleType == null)"
+        },
+        {
+          "line": 113,
+          "text": "Log.LogError(\"Could not find AssetBundle type! Make sure UnityEngine.AssetBundleModule is available.\");"
+        },
+        {
+          "line": 118,
+          "text": "var methods = assetBundleType.GetMethods(BindingFlags.Public | BindingFlags.Static);"
+        },
+        {
+          "line": 163,
+          "text": "pendingAssetBundleType = assetBundleType;"
+        },
+        {
+          "line": 168,
+          "text": "pendingAssetBundleType = null;"
+        },
+        {
+          "line": 178,
+          "text": "pendingAssetBundleType = null;"
+        },
+        {
+          "line": 188,
+          "text": "internal static void ProcessLoadedBundle(object bundleObj, Type assetBundleType)"
+        },
+        {
+          "line": 198,
+          "text": "Log.LogInfo(\"AssetBundle loaded successfully using LoadFromFileAsync!\");"
+        },
+        {
+          "line": 205,
+          "text": "MethodInfo unloadMethod = assetBundleType.GetMethod(\"Unload\", new[] { typeof(bool) });"
+        },
+        {
+          "line": 217,
+          "text": "MethodInfo getAllScenePathsMethod = assetBundleType.GetMethod(\"GetAllScenePaths\");"
+        },
+        {
+          "line": 347,
+          "text": "Log.LogWarning(\"No scenes found in the AssetBundle!\");"
+        },
+        {
+          "line": 348,
+          "text": "MethodInfo unloadMethod = assetBundleType.GetMethod(\"Unload\", new[] { typeof(bool) });"
+        },
+        {
+          "line": 386,
+          "text": "MethodInfo loadAllAssetsMethod = assetBundleType.GetMethod(\"LoadAllAssets\", new Type[0]);"
+        },
+        {
+          "line": 415,
+          "text": "SceneManager.LoadSceneAsync(sceneName, LoadSceneMode.Additive);"
+        },
+        {
+          "line": 424,
+          "text": "SceneManager.LoadSceneAsync(targetScenePath, LoadSceneMode.Additive);"
+        },
+        {
+          "line": 450,
+          "text": "ClassInjector.RegisterTypeInIl2Cpp<SceneLoaderMonoBehaviour>();"
+        },
+        {
+          "line": 456,
+          "text": "if (Plugin.pendingAsyncOperation != null && Plugin.pendingAssetBundleType != null)"
+        },
+        {
+          "line": 461,
+          "text": "var resultProperty = Plugin.pendingAsyncOperation.GetType().GetProperty(\"assetBundle\");"
+        },
+        {
+          "line": 470,
+          "text": "Type assetBundleType = Plugin.pendingAssetBundleType;"
+        },
+        {
+          "line": 474,
+          "text": "Plugin.pendingAssetBundleType = null;"
+        },
+        {
+          "line": 477,
+          "text": "Plugin.ProcessLoadedBundle(bundleObj, assetBundleType);"
+        },
+        {
+          "line": 485,
+          "text": "Plugin.pendingAssetBundleType = null;"
+        }
+      ],
+      "lines": 524
+    },
+    "README.md": {
+      "url": "https://github.com/huwie3d/SceneLoader/blob/HEAD/README.md",
+      "matches": [],
+      "lines": 49
+    }
+  },
+  "torojoh/FM26-Camera-Mod": {
+    "ArthurRayPovMod.cs": {
+      "url": "https://github.com/torojoh/FM26-Camera-Mod/blob/HEAD/ArthurRayPovMod.cs",
+      "matches": [
+        {
+          "line": 26,
+          "text": "// IL2CPP: register our managed class before using AddComponent<T>()"
+        },
+        {
+          "line": 29,
+          "text": "ClassInjector.RegisterTypeInIl2Cpp<ArthurRayPovBootstrap>();"
+        },
+        {
+          "line": 41,
+          "text": "var component = go.AddComponent<ArthurRayPovBootstrap>();"
+        },
+        {
+          "line": 220,
+          "text": "var activeScene = SceneManager.GetActiveScene();"
+        },
+        {
+          "line": 222,
+          "text": "// TODO: Temp fix: Detect scene changes without using SceneManager.activeSceneChanged (IL2CPP issues)"
+        },
+        {
+          "line": 1379,
+          "text": "var fallbackFocus = _customCamera.transform.position + _customCamera.transform.forward * 5f;"
+        },
+        {
+          "line": 1380,
+          "text": "var smoothedBallGround = GetStableBallGroundPosition(fallbackFocus);"
+        },
+        {
+          "line": 2211,
+          "text": "var focus = FindClosestPlayerToBall();"
+        },
+        {
+          "line": 2212,
+          "text": "if (focus != null && !string.IsNullOrEmpty(focus.DisplayName))"
+        },
+        {
+          "line": 2213,
+          "text": "label = focus.DisplayName;"
+        },
+        {
+          "line": 2300,
+          "text": "_customCamera = go.AddComponent<Camera>();"
+        },
+        {
+          "line": 2380,
+          "text": "// Use reflection to call AddComponent with the specific type"
+        },
+        {
+          "line": 2381,
+          "text": "var addComponentMethod = typeof(GameObject).GetMethod(\"AddComponent\", new System.Type[] { });"
+        },
+        {
+          "line": 2382,
+          "text": "if (addComponentMethod != null)"
+        },
+        {
+          "line": 2384,
+          "text": "var genericMethod = addComponentMethod.MakeGenericMethod(compType);"
+        }
+      ],
+      "lines": 2555
+    },
+    "FindCrowdCode.cs": {
+      "url": "https://github.com/torojoh/FM26-Camera-Mod/blob/HEAD/FindCrowdCode.cs",
+      "matches": [],
+      "lines": 75
+    },
+    "README.md": {
+      "url": "https://github.com/torojoh/FM26-Camera-Mod/blob/HEAD/README.md",
+      "matches": [],
+      "lines": 143
+    }
+  }
+}
