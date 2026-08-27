@@ -18,6 +18,8 @@ dotnet/
 # Runtime/generated files
 interop/
 cache/
+build/
+dist/
 LogOutput.log
 *.log
 api-*-results.json
